@@ -4,6 +4,5 @@ from telebot.async_telebot import AsyncTeleBot
 
 
 async def set_default_commands(bot: AsyncTeleBot):
-    await bot.set_my_commands(
-        [BotCommand(*i) for i in DEFAULT_COMMANDS]
-    )
+    commands = [BotCommand(command, description) for command, description in DEFAULT_COMMANDS]
+    await bot.set_my_commands(commands)
